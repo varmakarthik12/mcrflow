@@ -821,7 +821,7 @@ export function AdStudioScreen({
                       <div className="flex flex-wrap gap-1">
                         {assignedChs.map((c) => (
                           <span key={c.id} className="text-white font-medium bg-gray-800 px-1.5 py-0.5 rounded text-[10px]">
-                            {c.name} ({c.call_sign || `CH-${c.lcn}`})
+                            {c.name}
                           </span>
                         ))}
                       </div>

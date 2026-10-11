@@ -613,7 +613,7 @@ export function ChannelScreen({
                 type="text"
                 value={channelSearch}
                 onChange={(e) => setChannelSearch(e.target.value)}
-                placeholder="Search channels or LCN..."
+                placeholder="Search channels..."
                 className="w-full bg-[#182030] border border-gray-700 rounded-lg pl-9 pr-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
               />
             </div>
@@ -688,18 +688,10 @@ export function ChannelScreen({
                 className="bg-[#111622] border border-gray-800 hover:border-blue-600/70 rounded-xl p-5 shadow-lg flex flex-col justify-between transition-all group"
               >
                 <div>
-                  {/* Channel Header & LCN */}
+                  {/* Channel Header */}
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-950 border border-blue-800 text-blue-300">
-                          LCN {ch.lcn}
-                        </span>
-                        <span className="text-xs font-mono text-gray-400 uppercase tracking-wider font-semibold">
-                          {ch.call_sign || `CH-${ch.lcn}`}
-                        </span>
-                      </div>
-                      <h3 className="text-base font-bold text-white group-hover:text-blue-300 transition-colors mt-1">
+                      <h3 className="text-base font-bold text-white group-hover:text-blue-300 transition-colors">
                         {ch.name}
                       </h3>
                     </div>
@@ -895,12 +887,9 @@ export function ChannelScreen({
             <div className="flex items-center gap-2">
               <Tv className="w-4 h-4 text-blue-400" />
               <h1 className="text-base font-bold text-white tracking-wide">Channel Master Control</h1>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-blue-950/70 border border-blue-700/50 text-blue-300">
-                LCN {formData.lcn}
-              </span>
             </div>
             <p className="text-[11px] text-gray-400">
-              Managing: <span className="text-blue-300 font-semibold">{formData.name}</span> ({formData.call_sign || `CH-${formData.lcn}`})
+              Managing: <span className="text-blue-300 font-semibold">{formData.name}</span>
             </p>
           </div>
         </div>
@@ -914,7 +903,7 @@ export function ChannelScreen({
           >
             {channels.map((c) => (
               <option key={c.id} value={c.id}>
-                {c.name} ({c.call_sign || `CH-${c.lcn}`})
+                {c.name}
               </option>
             ))}
           </select>
@@ -1034,38 +1023,6 @@ export function ChannelScreen({
                 onChange={(e) => handleNameChange(e.target.value)}
                 placeholder="e.g. DD National HD"
                 className="w-full bg-[#182030] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-medium text-gray-400">DVB Call Sign</label>
-                <button
-                  type="button"
-                  onClick={handleRegenerateCallSign}
-                  className="text-[11px] text-blue-400 hover:text-blue-300 underline"
-                >
-                  Auto Slug
-                </button>
-              </div>
-              <input
-                type="text"
-                value={formData.call_sign}
-                onChange={(e) => handleCallSignChange(e.target.value)}
-                placeholder="e.g. DD-NATIONAL"
-                className="w-full bg-[#182030] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 font-mono uppercase focus:ring-2 focus:ring-blue-500 focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1">Logical Channel Number (LCN)</label>
-              <input
-                type="number"
-                value={formData.lcn}
-                onChange={(e) => handleInputChange("lcn", parseInt(e.target.value) || 100)}
-                className="w-full bg-[#182030] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none"
               />
             </div>
 

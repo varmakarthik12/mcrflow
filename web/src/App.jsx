@@ -324,8 +324,8 @@ export function App() {
 
   // 4. Authenticated: Render Master Control Playout Workspace
   return (
-    <div className="min-h-screen min-h-[100dvh] w-full flex flex-col bg-[#0B0F17]">
-      {/* Top Header */}
+    <div className="min-h-screen min-h-[100dvh] w-full flex flex-col md:flex-row bg-[#0B0F17] text-gray-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+      {/* Navigation: Vertical Sidebar on md+, Top Bar + Hamburger Drawer on mobile */}
       <Header
         activeScreen={activeScreen}
         onSelectScreen={setActiveScreen}
@@ -338,8 +338,9 @@ export function App() {
         t={t}
       />
 
-      {/* Main Screen Views */}
-      <main className="flex-1 w-full flex flex-col relative pb-20 md:pb-6">
+      {/* Main Screen Views Container */}
+      <div className="flex-1 flex flex-col min-w-0 min-h-screen">
+        <main className="flex-1 w-full flex flex-col relative pb-8 md:pb-6 overflow-y-auto">
         {activeScreen === 1 && (
           <DashboardScreen
             channels={channels}
@@ -413,6 +414,7 @@ export function App() {
           />
         )}
       </main>
+    </div>
 
       {/* Toast Notifications */}
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />

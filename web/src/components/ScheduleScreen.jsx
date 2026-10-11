@@ -260,12 +260,13 @@ export function ScheduleScreen({
       const results = await api.searchTmdb(q);
       const hits = Array.isArray(results) ? results : [];
       setTmdbHits(hits);
-      setIsTmdbDropdownOpen(hits.length > 0);
+      setIsTmdbDropdownOpen(true);
       if (hits.length > 0 && !tmdbResult) {
         setTmdbResult(hits[0]);
       }
     } catch (err) {
       setTmdbHits([]);
+      setIsTmdbDropdownOpen(false);
     } finally {
       setIsSearchingTmdb(false);
     }
@@ -281,6 +282,13 @@ export function ScheduleScreen({
     setTmdbResult(hit);
     setTitle(hit.title);
     setTmdbQuery(hit.title);
+    if (hit.runtime && (!duration || duration === "01:00:00")) {
+      const durSec = hit.runtime * 60;
+      const hh = String(Math.floor(durSec / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((durSec % 3600) / 60)).padStart(2, '0');
+      const ss = String(durSec % 60).padStart(2, '0');
+      setDuration(`${hh}:${mm}:${ss}`);
+    }
     setIsTmdbDropdownOpen(false);
     onShowToast(`Enriched metadata with TMDb hit: "${hit.title}"`, "info");
   };
@@ -925,16 +933,21 @@ export function ScheduleScreen({
                             }}
                             className="w-8 h-12 object-cover rounded bg-gray-900 border border-gray-800 shrink-0"
                           />
-                          <div className="truncate">
-                            <div className="text-xs font-bold text-white flex items-center gap-2">
-                              <span>{hit.title}</span>
-                              {yr && <span className="text-[11px] text-gray-400">({yr})</span>}
+                          <div className="truncate flex-1">
+                            <div className="text-xs font-bold text-white flex items-center justify-between">
+                              <span className="truncate">{hit.title}</span>
+                              {yr && <span className="text-[11px] text-gray-400 font-mono ml-2 shrink-0">({yr})</span>}
                             </div>
-                            <p className="text-[11px] text-gray-400 truncate mt-0.5">{hit.overview}</p>
+                            <p className="text-[11px] text-gray-400 truncate mt-0.5">{hit.overview || "Broadcast presentation item."}</p>
                           </div>
                         </div>
                       );
                     })}
+                  </div>
+                )}
+                {isTmdbDropdownOpen && tmdbHits.length === 0 && !isSearchingTmdb && tmdbQuery.length >= 2 && (
+                  <div className="absolute z-20 left-0 right-0 mt-1 p-3 bg-[#182030] border border-gray-700 rounded-xl shadow-2xl text-xs text-gray-400 text-center">
+                    No matching titles found on TMDb for "{tmdbQuery}"
                   </div>
                 )}
               </div>
